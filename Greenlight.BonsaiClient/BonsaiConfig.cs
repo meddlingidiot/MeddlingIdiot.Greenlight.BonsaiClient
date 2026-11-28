@@ -67,6 +67,14 @@ public sealed class BonsaiConfig
 
     public double Opacity { get; set; } = 1.0;
 
+    /// <summary>
+    /// Fade almost to nothing while the mouse is over the tree, to get at whatever is on the
+    /// desktop behind it. Off by default, as in the cars, the lava lamp and SystemStrip: a tree
+    /// that vanishes every time the pointer passes reads as a tree that keeps dying. Clicks go
+    /// through it either way.
+    /// </summary>
+    public bool FadeUnderMouse { get; set; }
+
     /// <summary>How much it moves in the breeze, as a multiple of the ordinary. The only setting that means nothing about the build.</summary>
     public double Liveliness { get; set; } = 1.0;
 
@@ -138,5 +146,6 @@ public sealed class BonsaiConfig
         Liveliness = other.Liveliness;
         ShowPanel = other.ShowPanel;
         ShowWhenOff = other.ShowWhenOff;
+        FadeUnderMouse = other.FadeUnderMouse;
     }
 }

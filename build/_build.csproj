@@ -12,9 +12,8 @@
     <UseArtifactsOutput>false</UseArtifactsOutput>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Fallout.Common" Version="10.4.0" />
-    <PackageReference Include="MeddlingIdiot.Fallout.Components" Version="1.0.30" />
-    <PackageReference Include="NuGet.Packaging" Version="7.9.0" />
+    <PackageReference Include="Fallout.Common" Version="10.5.0" />
+    <PackageReference Include="MeddlingIdiot.Fallout.Components" Version="1.0.34" />
   </ItemGroup>
   <ItemGroup>
     <PackageDownload Include="GitVersion.Tool" Version="[6.8.2]" />

@@ -7,6 +7,16 @@ namespace Greenlight.BonsaiClient;
 public readonly record struct AreaBounds(int X, int Y, int Width, int Height)
 {
     public bool IsEmpty => Width <= 0 || Height <= 0;
+
+    /// <summary>
+    /// A physical screen pixel as a point on the overlay, in the logical units the scene is laid
+    /// out in. The overlay sits at this rectangle's corner, so it is an offset and a scale.
+    /// </summary>
+    public ScenePoint ToScene(int x, int y, double scaling)
+    {
+        var s = scaling <= 0 ? 1 : scaling;
+        return new ScenePoint((x - X) / s, (y - Y) / s);
+    }
 }
 
 /// <summary>How much of the screen the tree is allowed to stand on.</summary>
@@ -49,6 +59,21 @@ public static class DesktopArea
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool SystemParametersInfoW(uint uiAction, uint uiParam, ref Rect pvParam, uint fWinIni);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativePoint
+    {
+        public int X, Y;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern bool GetCursorPos(out NativePoint point);
+
+    /// <summary>
+    /// Where the mouse is, in physical pixels, or null on a secure desktop, where nobody may ask.
+    /// Asked for rather than listened to: a click-through window never gets pointer events.
+    /// </summary>
+    public static (int X, int Y)? Cursor() => GetCursorPos(out var p) ? (p.X, p.Y) : null;
 
     /// <summary>Where the overlay goes, in physical pixels.</summary>
     public static AreaBounds Find(AreaChoice choice)

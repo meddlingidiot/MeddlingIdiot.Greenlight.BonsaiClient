@@ -11,12 +11,12 @@
     Unlike every other client, it remembers: the tree is written to AppData, so a reboot does not
     cost you a month of passing builds.
 
-    net10.0-windows because the click-through overlay and the work-area maths are Win32. The
-    SDK itself is plain net8.0/net10.0.
+    net11.0-windows because the click-through overlay and the work-area maths are Win32. The
+    SDK itself is plain net8.0/net10.0/net11.0.
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net11.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Greenlight.BonsaiClient</RootNamespace>
@@ -27,15 +27,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.1.1" />
-    <PackageReference Include="Avalonia.Desktop" Version="12.1.1" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.1" />
+    <PackageReference Include="Avalonia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
   </ItemGroup>
 
   <!-- The SDK and the updater, the same way your own app would take them. -->
   <ItemGroup>
-    <PackageReference Include="MeddlingIdiot.Greenlight.Sdk" Version="1.2.0" />
-    <PackageReference Include="MeddlingIdiot.Velopack" Version="1.2.1" />
+    <PackageReference Include="MeddlingIdiot.Greenlight.Sdk" Version="1.2.3" />
+    <PackageReference Include="MeddlingIdiot.Velopack" Version="1.2.3" />
   </ItemGroup>
 
   <ItemGroup>

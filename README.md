@@ -54,6 +54,10 @@ few numbers are the whole tree.
 Tray → **Move and resize it…**. Drag the tree, drag a corner, or scroll over it. The tick or
 Enter keeps the change, and the cross or Escape puts it back.
 
+Tray → **Fades when the mouse is over it** makes the tree all but disappear while the pointer
+is on it, so you can see what is on the desktop behind it. Off to begin with; clicks go through
+the tree either way, and it never fades while you are moving it.
+
 ## How it is put together
 
 | File | What it is |

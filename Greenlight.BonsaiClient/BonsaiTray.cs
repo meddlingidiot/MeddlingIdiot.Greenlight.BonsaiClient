@@ -81,6 +81,13 @@ public sealed class BonsaiTray : IDisposable
         // The one thing a left click can mean here. There is no main window to open, and a tray
         // icon that does nothing at all when clicked reads as a hung one.
         _tray.Clicked += (_, _) => SetRunning(!IsRunning?.Invoke() ?? true);
+
+        // Registered with the application, not just created. Up to Avalonia 12.1 a TrayIcon
+        // built in code put itself in the notification area on IsVisible alone; from 12.2 one
+        // the application does not know about never gets a real icon behind it — no error, the
+        // app runs, and the tray is simply empty, which for a click-through toy means nothing
+        // can turn it off.
+        TrayIcon.SetIcons(Avalonia.Application.Current!, [_tray]);
     }
 
     /// <summary>Whether the tree is currently on the desktop.</summary>
@@ -200,6 +207,14 @@ public sealed class BonsaiTray : IDisposable
             Opacity("Nearly solid", 0.8),
             Opacity("Half there", 0.5),
             Opacity("Barely there", 0.3)),
+        Check("Fades when the mouse is over it",
+            () => _config.FadeUnderMouse,
+            value =>
+            {
+                _config.FadeUnderMouse = value;
+                Persist();
+                OnConfigChanged?.Invoke();
+            }),
         Submenu("Where it may stand",
             Area("Above the taskbar", AreaChoice.WorkArea),
             Area("The whole screen", AreaChoice.FullScreen)),
